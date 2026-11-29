@@ -20,4 +20,21 @@ describe("ClassificationBadge", () => {
       expect(svg).toHaveAttribute("data-lit", lit);
     },
   );
+
+  it("draws dashed outlines only when no bar is lit (AC-5)", () => {
+    const { container: none } = render(<ClassificationBadge classification="INSUFFICIENT_DATA" />);
+    const { container: one } = render(<ClassificationBadge classification="HIGH_RISK_AVOID" />);
+
+    expect(none.querySelectorAll("rect[stroke-dasharray]")).toHaveLength(3);
+    expect(one.querySelectorAll("rect[stroke-dasharray]")).toHaveLength(0);
+  });
+
+  it("dims the unlit bars of a Moderate badge", () => {
+    const { container } = render(<ClassificationBadge classification="MODERATE" />);
+
+    const dimmed = [...container.querySelectorAll("rect")].map((r) =>
+      r.classList.contains("opacity-25"),
+    );
+    expect(dimmed).toEqual([false, false, true]);
+  });
 });

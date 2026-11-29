@@ -14,7 +14,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 1 | Stack & architecture | Foundation | done |
 | 2 | Coding standards & tooling | Foundation | in-progress |
 | 3 | Data model | Foundation | in-progress |
-| 4 | Design system & UI foundation | Foundation | in-progress |
+| 4 | Design system & UI foundation | Foundation | done |
 | 31 | Competition coverage & phased rollout | Foundation | in-progress |
 | 5 | Prediction pipeline orchestration | Slice 1 | planned |
 | 6 | Football data ingestion | Slice 1 | planned |
@@ -77,17 +77,17 @@ Fixtures, reports, picks, users, subscriptions and slip audits (PRD §9) as SQL 
 - [ ] Document it: `/document data model`
 Spec [_root 0005](../specs/_root/0005-data-model/index.md) · code in `supabase/migrations/`, `supabase/seed.sql`, `backend/app/models/`, `backend/app/repositories/`
 
-### 4. Design system & UI foundation · in-progress
+### 4. Design system & UI foundation · done
 Visual language, classification badges, cards, tabs and drawer primitives, tuned for mid range Android on slow networks.
 **Done when:** `design.md` covers type, color, spacing and the four classification badges; base components meet WCAG AA and fit the 2MB budget.
 - [x] Design it (spec): `/architect design system & UI foundation`
-- [ ] Build it: `/develop design system & UI foundation`
+- [x] Build it: `/develop design system & UI foundation`
   - [x] Thin thread: fonts, core tokens, Midnight first theme toggle, one badge on `/dev/ui`, theme and axe e2e (AC-1, AC-2, AC-3, AC-11, AC-12)
   - [x] Full tokens and themed shadcn primitives, skeleton pulse, colour literal and contrast tests (AC-4, AC-5, AC-6, AC-7, AC-12)
   - [x] Error and empty states, error copy map, Next.js error pages (AC-8, AC-9)
   - [x] AdSlot, env flags, app shell (header, bottom nav, footer) (AC-6, AC-10)
-  - [ ] Complete `/dev/ui`, budget e2e, `frontend/design.md` (AC-11, AC-12, AC-13, AC-14) · built; open: PNG exports of the canvas under `docs/design/`
-  - [ ] Adopt the v3 canvas: logo, signal bar badges, bottom and responsive drawers, CSS loader, illustrations (AC-5, AC-6, AC-13, AC-15, AC-16) · built 2026-11-27, not yet verified
+  - [x] Complete `/dev/ui`, budget e2e, `frontend/design.md` (AC-11, AC-12, AC-13, AC-14) · deferred: PNG exports of the canvas under `docs/design/`
+  - [x] Adopt the v3 canvas: logo, signal bar badges, bottom and responsive drawers, CSS loader, illustrations (AC-5, AC-6, AC-13, AC-15, AC-16) · verified 2026-11-27
 - [x] Verify it: `/check verify design system & UI foundation`
 - [x] Test it: `/test design system & UI foundation`
 - [x] Review it (fresh model): `/check review design system & UI foundation`
