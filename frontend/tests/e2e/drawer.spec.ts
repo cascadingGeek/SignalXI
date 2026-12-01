@@ -1,5 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Locator, test } from "@playwright/test";
+
+const settledBox = async (dialog: Locator) => {
+  await dialog.evaluate((el) => Promise.all(el.getAnimations().map((a) => a.finished)));
+  return dialog.boundingBox();
+};
 
 test.describe("responsive drawer on /dev/ui", () => {
   test("is a bottom sheet with a handle on a phone (AC-16)", async ({ page }) => {
@@ -9,8 +14,8 @@ test.describe("responsive drawer on /dev/ui", () => {
 
     const dialog = page.getByRole("dialog", { name: "Arsenal vs Brentford" });
     await expect(dialog).toBeVisible();
-    const box = await dialog.boundingBox();
-    expect(box?.width).toBe(390);
+    const box = await settledBox(dialog);
+    expect(Math.round(box?.width ?? 0)).toBe(390);
     expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(844);
     await expect(dialog.locator("[data-slot=sheet-handle]")).toBeVisible();
   });
@@ -22,8 +27,8 @@ test.describe("responsive drawer on /dev/ui", () => {
 
     const dialog = page.getByRole("dialog", { name: "Arsenal vs Brentford" });
     await expect(dialog).toBeVisible();
-    const box = await dialog.boundingBox();
-    expect(box?.width).toBe(448);
+    const box = await settledBox(dialog);
+    expect(Math.round(box?.width ?? 0)).toBe(448);
     expect(Math.round((box?.x ?? 0) + (box?.width ?? 0))).toBe(1366);
     await expect(dialog.locator("[data-slot=sheet-handle]")).toBeHidden();
   });
@@ -53,7 +58,7 @@ test.describe("responsive drawer on /dev/ui", () => {
 
     const dialog = page.getByRole("dialog", { name: "Get a nudge before kickoff?" });
     await expect(dialog).toBeVisible();
-    const box = await dialog.boundingBox();
+    const box = await settledBox(dialog);
     expect(Math.round((box?.y ?? 0) + (box?.height ?? 0))).toBe(900);
     for (const name of ["Turn on alerts", "Not now"]) {
       const b = await dialog.getByRole("button", { name }).boundingBox();
