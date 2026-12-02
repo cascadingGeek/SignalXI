@@ -115,4 +115,3 @@ Never inside a pick card, the fixture drawer, sign in, checkout, a slip audit, o
 - `side="responsive"`: a bottom sheet below 1024px and a right side panel (max 448px) from 1024px up. Use it for match detail opened from the slate and anything the user should read without losing their place in a list.
 - `side="bottom"`: short prompts and choices (install the app, kickoff alerts, device limit, quota used). One clear action plus "Not now".
 - Full pages stay for things people share or reach from a link: the High Risk (Avoid) page, the ledger, account, policies.
-

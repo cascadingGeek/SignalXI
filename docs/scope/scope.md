@@ -59,8 +59,8 @@ _Skipped at done (2026-11-25, engineer's call): `/readyz` green against `supabas
 Conventions and tooling choices are captured in `AGENTS.md`; install them once the scaffold exists.
 **Done when:** ruff, mypy, ESLint, Prettier, `pre-commit` and `lint-imports` run clean, and CI runs on push.
 - [x] Capture conventions + tooling choices: `/audit`
-- [ ] Install the tooling: `/develop tooling`
-- [ ] Check it runs clean: `/test`
+- [x] Install the tooling: `/develop tooling`
+- [x] Check it runs clean: `/test` · `pre-commit run --all-files` clean 2026-12-02
 
 ### 3. Data model · in-progress
 Fixtures, reports, picks, users, subscriptions and slip audits (PRD §9) as SQL migrations with RLS, mirrored by SQLAlchemy models.
