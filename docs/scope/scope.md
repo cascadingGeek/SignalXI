@@ -12,7 +12,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
 | 1 | Stack & architecture | Foundation | done |
-| 2 | Coding standards & tooling | Foundation | in-progress |
+| 2 | Coding standards & tooling | Foundation | done |
 | 3 | Data model | Foundation | in-progress |
 | 4 | Design system & UI foundation | Foundation | done |
 | 31 | Competition coverage & phased rollout | Foundation | in-progress |
@@ -55,12 +55,12 @@ Record the full stack from PRD §6 as one decision, then scaffold both apps so e
 Spec [_root 0001](../specs/_root/0001-stack-architecture/index.md) · backend layering [backend 0001](../specs/backend/0001-backend-layering-dependency-rules/index.md) · code in `frontend/`, `backend/`, `supabase/`
 _Skipped at done (2026-11-25, engineer's call): `/readyz` green against `supabase start` and the e2e workflow, because Docker cannot be installed on the dev machine. CI on first push still to be seen._
 
-### 2. Coding standards & tooling · in-progress
+### 2. Coding standards & tooling · done
 Conventions and tooling choices are captured in `AGENTS.md`; install them once the scaffold exists.
 **Done when:** ruff, mypy, ESLint, Prettier, `pre-commit` and `lint-imports` run clean, and CI runs on push.
 - [x] Capture conventions + tooling choices: `/audit`
-- [ ] Install the tooling: `/develop tooling`
-- [ ] Check it runs clean: `/test`
+- [x] Install the tooling: `/develop tooling`
+- [x] Check it runs clean: `/test` · `pre-commit run --all-files` clean 2026-12-02
 
 ### 3. Data model · in-progress
 Fixtures, reports, picks, users, subscriptions and slip audits (PRD §9) as SQL migrations with RLS, mirrored by SQLAlchemy models.

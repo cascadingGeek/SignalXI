@@ -31,6 +31,7 @@ pnpm install && pnpm dev     # web on :3000
 pnpm lint && pnpm typecheck && pnpm test   # ESLint, tsc, vitest
 pnpm test:e2e                # Playwright against the running local stack
 pnpm gen:api                 # regenerate src/types/api.gen.ts from backend/openapi.json
+# Git hooks (once per clone, from the repo root): uv tool install pre-commit && pre-commit install
 # Local services: `supabase start` (Postgres, Auth) and `docker compose up` (Redis only)
 ```
 
