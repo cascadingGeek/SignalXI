@@ -1,7 +1,7 @@
 # 0005. Data model: a revisioned prediction core, billing and slip audits behind two least privilege roles
 
 **Date**: 2026-11-27
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 

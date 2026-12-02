@@ -26,3 +26,15 @@ class AppError(Exception):
 
 class DependencyUnavailable(AppError):
     kind = ErrorKind.UNAVAILABLE
+
+
+class ReportLockedError(AppError):
+    """The fixture's report for that slate date is frozen by kickoff (SQLSTATE SX001)."""
+
+    kind = ErrorKind.CONFLICT
+
+
+class InvalidReportError(AppError):
+    """The database refused the report's shape (SQLSTATE SX003, 23514 or 23505)."""
+
+    kind = ErrorKind.INVALID

@@ -5,6 +5,7 @@ import pytest
 from fakeredis import FakeAsyncRedis
 
 from app.core.errors import DependencyUnavailable, ErrorKind
+from app.schemas.reports import ReportDraft, SavedRevision
 from app.services.readiness_service import ReadinessService
 
 
@@ -17,9 +18,15 @@ class FakeHealth:
             raise ConnectionError("postgres down")
 
 
+class FakeReports:
+    async def save_revision(self, draft: ReportDraft) -> SavedRevision:
+        raise NotImplementedError
+
+
 class FakeUnitOfWork:
     def __init__(self, healthy: bool = True) -> None:
         self.health = FakeHealth(healthy)
+        self.reports = FakeReports()
 
     async def __aenter__(self) -> Self:
         return self
