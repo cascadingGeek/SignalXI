@@ -67,7 +67,7 @@ Fixtures, reports, picks, users, subscriptions and slip audits (PRD §9) as SQL 
 **Done when:** every later slice (pipeline writes, settlement, paywall, billing, slip audits) fits without a breaking migration, and pipeline writes are idempotent per fixture and slate date.
 - [x] Design it (spec): `/architect data model`
 - [ ] Build it: `/develop data model`
-  - [ ] Thin thread: migration 1 prediction core, roles and revoked defaults, models, `save_revision`, Supavisor role login, idempotency and lock tests (AC-1, AC-2, AC-4, AC-5, AC-6, AC-7, AC-13)
+  - [ ] Thin thread: migration 1 prediction core, roles and revoked defaults, models, `save_revision`, Supavisor role login, idempotency and lock tests (AC-1, AC-2, AC-4, AC-5, AC-6, AC-7, AC-13) · built 2026-12-02, open: CI run on local Supabase, manual Supavisor login per role
   - [ ] Grading strand and role matrix: settlement trigger, `pick_grade_events`, `PickRepository.grade`, permission tests for every role (AC-2, AC-3, AC-8)
   - [ ] Migrations 2 and 3: profiles with signup trigger, prefs, payments, subscriptions, slip audits, with their tests (AC-1, AC-3, AC-9, AC-10, AC-11)
   - [ ] Drift guard: models, enums and markets versus the database; per service `DATABASE_URL` documented (AC-1, AC-12)
