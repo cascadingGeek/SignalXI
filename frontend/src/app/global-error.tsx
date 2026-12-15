@@ -1,6 +1,6 @@
 "use client";
 
-import { errorCopy } from "@/lib/error-copy";
+import { errorCopy } from "@/data/error-copy";
 
 const copy = errorCopy.internal;
 

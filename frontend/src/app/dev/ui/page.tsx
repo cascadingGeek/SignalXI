@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { UiShowcase } from "@/app/dev/ui/ui-showcase";
+import { UiShowcase } from "@/features/ui-showcase/components/ui-showcase";
 import { env } from "@/lib/env";
 
 export const metadata: Metadata = {

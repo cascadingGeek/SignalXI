@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorState } from "@/components/error-state";
+import { ErrorState } from "@/components/feedback/error-state";
 
 export default function RouteError({ retry }: { error: unknown; retry: () => void }) {
   return (

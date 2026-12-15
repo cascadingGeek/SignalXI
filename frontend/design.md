@@ -1,7 +1,7 @@
 # SignalXI design system
 
 source: spec [frontend 0001](../docs/specs/frontend/0001-design-system-ui-foundation/index.md) and the design canvas "SignalXI Brand & Product v3" (https://claude.ai/artifact/Jtn9yosDQK2WZ1ztYMSpWN, updated 2026-11-27, private until shared)
-tokens: `src/app/globals.css` is the source of truth for every value below. Change values there, not here.
+tokens: `src/styles/globals.css` is the source of truth for every value below. Change values there, not here.
 preview: `/dev/ui` (served when `NEXT_PUBLIC_APP_ENV` is `local` or `preview`) shows every part in both themes and every state.
 
 ## Character
@@ -12,11 +12,11 @@ A calm, focused night time tool for people about to stake money. Dark first (Mid
 
 - Midnight is the default for everyone. Light is a choice the user makes with the sun or moon button, and it is remembered on the device (`sx-theme`).
 - Every screen ships its loading, error and empty states. Skeletons copy the real layout's shape; spinners live only inside buttons.
-- Errors say what happened, whose side it is on, one next step, and a reference code when the server sent one (`ErrorState`, copy in `src/lib/error-copy.ts`).
+- Errors say what happened, whose side it is on, one next step, and a reference code when the server sent one (`ErrorState`, copy in `src/data/error-copy.ts`).
 - Every page shows the 18+ disclosure (`SiteFooter` does this in the root layout).
 - Mobile first. Below 1024px a single column with `BottomNav`: five tabs, the same order for everyone, Slate · Live · Audit · Ledger, then Account for members or Sign in for guests. At 1024px and up, header navigation and the three column layout from the canvas (240px filters, fluid centre, 300px ad rail from 1280px).
 - Touch targets are at least 44 by 44 px. Inline text links inside a sentence are the only exception.
-- No colour literals in `src/components/` or `src/features/`; a test enforces it. Use the token utilities.
+- No colour literals anywhere in `src/` outside `src/styles/` (the token source) and the shadcn primitives in `src/components/ui/`; a test enforces it. Use the token utilities.
 
 ## Type
 
@@ -50,11 +50,11 @@ Contrast rules (a unit test computes them from `globals.css`): text 4.5:1 or mor
 
 ## Brand
 
-`BrandMark` (`src/components/brand-mark.tsx`) is the logo: three rising bars on one slanted cut, and the ball where the line lands. It draws in `primary` and `foreground`, so it follows the theme. The header pairs it with the wordmark "Signal**XI**". Never recolour the bars in risk colours, and never tilt the mark.
+`BrandMark` (`src/components/brand/brand-mark.tsx`) is the logo: three rising bars on one slanted cut, and the ball where the line lands. It draws in `primary` and `foreground`, so it follows the theme. The header pairs it with the wordmark "Signal**XI**". Never recolour the bars in risk colours, and never tilt the mark.
 
 Static files exported from the canvas live in `public/brand/` (`mark-midnight`, `mark-light`, `mark-white`, `mark-ink` for the app icon) for places that need a file: manifest icons, social cards, email.
 
-`BrandLoader` (`src/components/brand-loader.tsx`) is the full screen or section loader: the bars rise in turn and the ball bounces off the top bar. It is pure CSS (`animate-signal-bar`, `animate-signal-ball` in `globals.css`), stops under reduced motion, and announces its label as a status. Skeletons stay the default for lists; use the loader for a first app load or a whole screen with no layout yet.
+`BrandLoader` (`src/components/brand/brand-loader.tsx`) is the full screen or section loader: the bars rise in turn and the ball bounces off the top bar. It is pure CSS (`animate-signal-bar`, `animate-signal-ball` in `globals.css`), stops under reduced motion, and announces its label as a status. Skeletons stay the default for lists; use the loader for a first app load or a whole screen with no layout yet.
 
 ## Illustrations
 

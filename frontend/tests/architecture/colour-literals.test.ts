@@ -3,23 +3,48 @@ import { join } from "node:path";
 
 import { describe, expect, it } from "vitest";
 
-const ROOTS = ["src/app", "src/components", "src/features"];
-// globals.css defines the tokens; global-error.tsx has no stylesheet; layout.tsx sets the first paint theme colour.
-const ALLOWED = new Set(["src/app/globals.css", "src/app/global-error.tsx", "src/app/layout.tsx"]);
+// Scans all of src so new folders are covered by default; only the token source and documented exceptions are skipped.
+const SKIPPED = new Set([
+  "src/styles",
+  "src/components/ui",
+  "src/types/api.gen.ts",
+  "src/app/favicon.ico",
+  "src/app/global-error.tsx",
+  "src/app/layout.tsx",
+]);
 const BANNED =
   /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgba?|hsla?|oklch)\(|-\[(?:#|rgb|hsl|oklch|color)/i;
 
 function files(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
-    if (path === join("src/components", "ui") || ALLOWED.has(path)) return [];
+    if (SKIPPED.has(path)) return [];
     return statSync(path).isDirectory() ? files(path) : [path];
   });
 }
 
 describe("colour tokens only", () => {
-  it("components and features carry no colour literals", () => {
-    const offenders = ROOTS.flatMap(files).filter((f) => BANNED.test(readFileSync(f, "utf8")));
+  it("no source file outside the token source carries a colour literal", () => {
+    const offenders = files("src").filter((f) => BANNED.test(readFileSync(f, "utf8")));
     expect(offenders).toEqual([]);
+  });
+
+  it("scans every top level folder in src", () => {
+    const scanned = new Set(files("src").map((f) => f.split("/")[1]));
+    for (const dir of [
+      "app",
+      "components",
+      "constants",
+      "data",
+      "features",
+      "hooks",
+      "layouts",
+      "lib",
+      "providers",
+      "types",
+      "utils",
+    ]) {
+      expect(scanned).toContain(dir);
+    }
   });
 });
